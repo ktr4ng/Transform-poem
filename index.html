@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>INTERACTIVE POETRY - Responsive</title>
+
+    <!-- Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Elms+Sans:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+
+    <script src="script.js"></script>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <div class="site">
+      <!-- INTRO -->
+      <section class="intro" aria-label="Giới thiệu">
+        <div class="introduction_title" aria-hidden="true">
+          <img src="img/Introduction/title/title_T.png" alt="T" />
+          <img src="img/Introduction/title/title_R.png" alt="R" />
+          <img src="img/Introduction/title/title_A.png" alt="A" />
+          <img src="img/Introduction/title/title_N.png" alt="N" />
+          <img src="img/Introduction/title/title_S.png" alt="S" />
+          <img src="img/Introduction/title/title_F.png" alt="F" />
+          <img src="img/Introduction/title/title_O.png" alt="O" />
+          <img src="img/Introduction/title/title_R.png" alt="R" />
+          <img src="img/Introduction/title/title_M.png" alt="M" />
+        </div>
+      </section>
+
+      <!-- SCENE 1: pan-bg moves left->right while scrolling Scene 1 -->
+      <section class="scene-1" id="scene1">
+        <div class="pan-bg" id="panBg" role="img" aria-label="Background scene 1"></div>
+
+        <div class="caterpillar-container">
+          <img class="caterpillar" src="img/Scene 1/Caterpillar.png" alt="Caterpillar" />
+        </div>
+
+        <div class="scene1-poem">
+          <p class="line1">Em là con sâu nhỏ</p>
+          <p class="line2">Len lỏi giữa rừng cây</p>
+          <p class="line3">Nô đùa cùng với nắng</p>
+          <p class="line4">Đắm chìm dưới tán cây</p>
+        </div>
+      </section>
+
+      <!-- SCENE 2 -->
+      <section class="scene-2" id="scene2">
+        <div class="scene_2 container">
+          <div class="clock-hand-black"></div>
+          <div class="clock-hand-red"></div>
+
+          <!-- BACKGROUNDS CLOCKS -->
+          <div class="clock-timing">
+            <!-- CLOCK 1 -->
+            <div class="clock-hover-1"></div>
+            <div class="clock-timing-black-1"></div>
+            <div class="clock-timing-red-1"></div>
+
+            <!-- CLOCK 2 -->
+            <div class="clock-timing-black-2"></div>
+            <div class="clock-timing-red-2"></div>
+
+            <!-- CLOCK 3 -->
+            <div class="clock-timing-black-3"></div>
+            <div class="clock-timing-red-3"></div>
+
+            <!-- CLOCK 4 -->
+            <div class="clock-timing-black-4"></div>
+            <div class="clock-timing-red-4"></div>
+
+            <!-- CLOCK 5 -->
+            <div class="clock-timing-black-5"></div>
+            <div class="clock-timing-red-5"></div>
+
+            <!-- CLOCK 6 -->
+            <div class="clock-timing-black-6"></div>
+            <div class="clock-timing-red-6"></div>
+
+            <!-- CLOCK 7 -->
+            <div class="clock-timing-black-7"></div>
+            <div class="clock-timing-red-7"></div>
+
+            <!-- CLOCK 8 -->
+            <div class="clock-timing-black-8"></div>
+            <div class="clock-timing-red-8"></div>
+
+            <!-- CLOCK 9 -->
+            <div class="clock-timing-black-9"></div>
+            <div class="clock-timing-red-9"></div>
+          </div>
+
+          <div class="scene-2-text">
+            <p class="s2-top">Nhưng rồi đến một ngày</p>
+            <p class="s2-left">Mắc kẹt giữa dòng đời</p>
+            <p class="s2-right">Trong lòng đầy bão tố</p>
+            <p class="s2-bottom">Cảm thấy mình chơi vơi</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 3 -->
+      <section class="scene-3" id="scene3">
+        <img
+          class="scene_3_background"
+          src="img/Scene 3/scene 3.png"
+          alt="Scene 3 background"
+        />
+
+        <!-- MUSHROOM -->
+        <div class="mushroom">
+          <img
+            class="mushroom-color"
+            src="img/Scene 3/color_murshroom.png"
+            alt="Mushroom color"
+          />
+          <img
+            class="mushroom-black"
+            src="img/Scene 3/black_murshroom.png"
+            alt="Mushroom black"
+          />
+        </div>
+
+        <div class="hot_air_balloon">
+          <img
+            class="hot_air_balloon_1"
+            src="img/Scene 3/hot_air_balloon_1.png"
+            alt="hot air balloon 1"
+          />
+          <img
+            class="hot_air_balloon_2"
+            src="img/Scene 3/hot_air_balloon_2.png"
+            alt="hot air balloon 2"
+          />
+        </div>
+
+        <div class="poem-3">
+          <p>Em thu mình trong kén</p>
+          <p>Giấu hết những niềm vui</p>
+          <p>Rồi một ngày thức giấc</p>
+          <p>Thấy mình khác-em ơi.</p>
+        </div>
+      </section>
+
+      <!-- SCENE 4 -->
+      <section class="scene-4" id="scene4">
+        <div id="rain" aria-hidden="true"></div>
+
+        <div class="scene-4-poem" id="poem">
+          <p>Nhưng đừng buồn em ơi</p>
+          <p>Mưa qua, hoa lại nở</p>
+          <p>Em bung đôi cánh nhỏ</p>
+          <p>Bay giữa trời tự do</p>
+        </div>
+
+        <div class="Flowers" id="interactive_flowers" aria-label="Flowers">
+          <img class="flower_1" src="img/Scene 4/flower_1.png" alt="flower 1" />
+          <img class="flower_2" src="img/Scene 4/flower_2.png" alt="flower 2" />
+          <img class="flower_3" src="img/Scene 4/flower_3.png" alt="flower 3" />
+          <img class="flower_4" src="img/Scene 4/flower_4.png" alt="flower 4" />
+          <img class="flower_5" src="img/Scene 4/flower_5.png" alt="flower 5" />
+          <img class="flower_6" src="img/Scene 4/flower_6.png" alt="flower 6" />
+          <img class="flower_7" src="img/Scene 4/flower_7.png" alt="flower 7" />
+          <img class="flower_8" src="img/Scene 4/flower_8.png" alt="flower 8" />
+          <img class="flower_9" src="img/Scene 4/flower_9.png" alt="flower 9" />
+        </div>
+      </section>
+
+      <div class="transition-gradient"></div>
+
+      <!-- SCENE 5 - Interactive Draggable Gallery -->
+      <div class="gallery-container">
+        <div class="gallery-grid" id="gallery-grid">
+          <div class="gallery-item" data-correct-position="0">
+            <img
+              class="gallery-image"
+              id="gallery-image-0"
+              src="img/Scene 5/butterfly_1.png"
+              alt="Gallery image 1"
+              draggable="false"
+            />
+          </div>
+          <div class="gallery-item" data-correct-position="1">
+            <img
+              class="gallery-image"
+              id="gallery-image-1"
+              src="img/Scene 5/butterfly_2.png"
+              alt="Gallery image 2"
+              draggable="false"
+            />
+          </div>
+          <div class="gallery-item" data-correct-position="2">
+            <img
+              class="gallery-image"
+              src="img/Scene 5/butterfly_3.png"
+              alt="Gallery image 3"
+              draggable="false"
+            />
+          </div>
+          <div class="gallery-item" data-correct-position="3">
+            <img
+              class="gallery-image"
+              src="img/Scene 5/butterfly_4.png"
+              alt="Gallery image 4"
+              draggable="false"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCENE 6 -->
+    <section class="scene-6" id="scene6">
+      <div class="scene-6-poem">
+        <div class="poem-line-scene6 line1">
+          <span>Em là con bướm nhỏ</span>
+        </div>
+
+        <div class="poem-line-scene6 line2">
+          <span>Khám phá cánh đồng hoa</span>
+        </div>
+
+        <div class="poem-line-scene6 line3">
+          <span>Không vội gì với nắng</span>
+        </div>
+
+        <div class="poem-line-scene6 line4">
+          <span>Cũng chẳng buồn gì mây.</span>
+        </div>
+
+        <!-- The End hover effect -->
+        <div class="poem-ending">
+          <span class="end-default">The End</span>
+          <span class="end-hover">Câu chuyện này không dành riêng cho sâu bướm.</span>
+        </div>
+      </div>
+    </section>
+  </body>
+</html>

@@ -1,0 +1,851 @@
+/* ====== RESET ====== */
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* ====== INTRO ====== */
+.intro {
+  position: relative;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  overflow: visible;
+  background-image: url('img/Introduction/BG/Background.png');
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-color: #7BE0FF;
+  background-position: center;
+}
+
+.introduction_title {
+  position: relative;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.introduction_title img {
+  height: clamp(48px, 6vw, 90px);
+  width: auto;
+  display: block;
+  transition: filter 0.3s ease, transform 0.3s ease;
+}
+
+.introduction_title:hover img {
+  filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.9));
+  transform: scale(1.05);
+}
+
+/* ====== SCENE 1 ====== */
+.pan-bg {
+  position: relative;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-image: url('img/Scene 1/Background_scene1.png');
+  background-repeat: no-repeat;
+  background-size: cover;
+  will-change: background-position;
+  z-index: 1;
+}
+.scene-1 {
+  position: relative;
+  height: calc(100% + var(--pan-distance, 0px));
+  overflow: hidden;
+  background: #7BE0FF;
+}
+.caterpillar {
+  top: 70vh;
+  width: 22vh;
+  z-index: 6;
+}
+.scene-1 .caterpillar.walking {
+  animation: caterpillar-bob 0.6s steps(2) infinite;
+}
+@keyframes caterpillar-bob {
+  0% { transform: translateY(-50%) translateY(0); }
+  50% { transform: translateY(-50%) translateY(-6px) rotate(-1deg); }
+  100% { transform: translateY(-50%) translateY(0); }
+}
+/* ===== SCENE 1 POEM TEXT ===== */
+.scene1-poem {
+  position: absolute;
+  top: 20%;
+  left: 50%;
+  width: 100%;
+  transform: translateX(-50%);
+  font-family: 'Elms Sans', sans-serif;
+  font-size: 30px;
+  z-index: 5;
+}
+.scene1-poem p {
+  margin: 10px 0;
+  position: relative;
+  width: fit-content;
+}
+.scene1-poem .line1 {
+  left: 1200px;
+  color: #ffffff;
+}
+.scene1-poem .line2 {
+  left: 1000px;
+  color: #ffffff;
+}
+.scene1-poem .line3 {
+  left: 800px;
+  color: #ffffff;
+}
+.scene1-poem .line4 {
+  left: 600px;
+  color: #ffffff;
+}
+
+/* ====== SCENE 2 ====== */
+/* Gradient layer */
+.scene_2::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 15%;
+  background: linear-gradient(
+    to bottom,
+    rgba(171, 207, 80, 1) 0%,
+    rgba(171, 207, 80, 0.95) 10%,
+    rgba(171, 207, 80, 0.8) 25%,
+    rgba(171, 207, 80, 0.55) 40%,
+    rgba(171, 207, 80, 0.3) 55%,
+    rgba(171, 207, 80, 0.15) 70%,
+    rgba(171, 207, 80, 0.05) 85%,
+    rgba(171, 207, 80, 0) 100%
+  );
+  pointer-events: none;
+  z-index: 2;
+}
+
+.scene-2 {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  padding-top: 30vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+  background-image: url('img/Scene 2/Scene 2.png');
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-color: #062D78;
+  background-position: center;
+}
+
+.scene-2-text {
+  position: absolute;
+  font-family: 'Elms Sans', sans-serif;
+  z-index: 2;
+  color: #fdecfb;
+  font-size: 40px;
+}
+
+.s2-top {
+  position: relative;
+  top: -390px;
+  left: -130px;
+  width: 300px;
+  text-align: center;
+}
+
+.s2-left {
+  position: relative;
+  top: -330px;
+  left: -360px;
+  width: 300px;
+  text-align: center;
+}
+
+.s2-right {
+  position: relative;
+  top: -470px;
+  right: -105px;
+  width: 300px;
+  text-align: center;
+}
+
+.s2-bottom {
+  position: absolute;
+  bottom: 230px;
+  left: -120px;
+  width: 300px;
+  text-align: center;
+}
+
+.scene-2-text p:hover {
+  color: #fa5f05;
+}
+
+.clock-hand-black {
+  position: absolute;
+  width: 15px;
+  height: 250px;
+  background: #fc93ba;
+  opacity: 0.6;
+  top: 55%;
+  left: 52%;
+  transform: translate(-50%, -100%) rotate(0deg);
+  transform-origin: 50% 100%;
+  border-radius: 4px;
+  z-index: 5;
+  animation: spin-black 18s linear infinite;
+}
+
+.clock-hand-red {
+  position: absolute;
+  width: 10px;
+  height: 140px;
+  background: #ffea4a;
+  opacity: 0.6;
+  top: 55%;
+  left: 52%;
+  transform: translate(-50%, -100%) rotate(0deg);
+  transform-origin: 50% 100%;
+  border-radius: 4px;
+  z-index: 5;
+  animation: spin-red 45s linear infinite;
+}
+
+@keyframes spin-black {
+  from { transform: translate(-50%, -100%) rotate(0deg); }
+  to   { transform: translate(-50%, -100%) rotate(360deg); }
+}
+
+@keyframes spin-red {
+  from { transform: translate(-50%, -100%) rotate(0deg); }
+  to   { transform: translate(-50%, -100%) rotate(360deg); }
+}
+
+/* THE BACKGROUND CLOCKS */
+.clock-timing div {
+  position: absolute;
+  transform-origin: 50% 100%;
+  transform: translate(-50%, -100%) rotate(0deg);
+  border-radius: 4px;
+  z-index: 90;
+}
+
+
+@keyframes clock-spin {
+  from { transform: translate(-50%, -100%) rotate(0deg); }
+  to   { transform: translate(-50%, -100%) rotate(360deg); }
+}
+
+.clock-timing [class^="clock-timing-black-"]:hover,
+.clock-timing [class^="clock-timing-black-"]:hover + [class^="clock-timing-red-"] {
+  animation-play-state: paused;
+}
+.clock-timing [class^="clock-timing-red-"]:hover,
+.clock-timing [class^="clock-timing-red-"]:hover + [class^="clock-timing-black-"] {
+  animation-play-state: paused;
+}
+/* ===== CLOCK 1 ===== */
+.clock-timing-black-1,
+.clock-timing-red-1 {
+  top: 37vh;
+  left: 15.5vw;
+}
+
+.clock-timing-black-1 {
+  background-color: #f4035b;
+  opacity: 0.5;
+  height: 65px;
+  width: 3px;
+  animation: clock-spin 3s linear infinite;
+}
+
+.clock-timing-red-1 {
+  background-color: #54bf5f;
+  opacity: 0.5;
+  height: 45px;
+  width: 3px;
+  animation: clock-spin 7s linear infinite;
+}
+
+/* ===== CLOCK 2 ===== */
+.clock-timing-black-2,
+.clock-timing-red-2 {
+  top: 45%;
+  left: 6.5%;
+}
+
+.clock-timing-black-2 {
+  background-color: #7bbfff;
+  opacity: 0.5;
+  height: 40px;
+  width: 3px;
+  animation: clock-spin 2s linear infinite;
+}
+
+.clock-timing-red-2 {
+  background-color: #ff7e70;
+  opacity: 0.5;
+  height: 30px;
+  width: 3px;
+  animation: clock-spin 4s linear infinite;
+}
+
+/* ===== CLOCK 3 ===== */
+.clock-timing-black-3,
+.clock-timing-red-3 {
+  top: 67.7%;
+  left: 8.9%;
+}
+
+.clock-timing-black-3 {
+  background-color: #f212fa;
+  opacity: 0.5;
+  height: 50px;
+  width: 3px;
+  animation: clock-spin 2s linear infinite;
+}
+
+.clock-timing-red-3 {
+  background-color: #7bbfff;
+  opacity: 0.5;
+  height: 40px;
+  width: 3px;
+  animation: clock-spin 4s linear infinite;
+}
+
+/* ===== CLOCK 4 ===== */
+.clock-timing-black-4,
+.clock-timing-red-4 {
+  top: 84.5%;
+  left: 5.7%;
+}
+
+.clock-timing-black-4 {
+  background-color: #f47bff;
+  opacity: 0.5;
+  height: 42px;
+  width: 3px;
+  animation: clock-spin 2s linear infinite;
+}
+
+.clock-timing-red-4 {
+  background-color: #65f876;
+  opacity: 0.5;
+  height: 50px;
+  width: 3px;
+  animation: clock-spin 4s linear infinite;
+}
+
+/* ===== CLOCK 5 ===== */
+.clock-timing-black-5,
+.clock-timing-red-5 {
+  top: 83.8%;
+  left: 19.7%;
+}
+
+.clock-timing-black-5 {
+  background-color: #e2ff7b;
+  opacity: 0.5;
+  height: 30px;
+  width: 3px;
+  animation: clock-spin 3s linear infinite;
+}
+
+.clock-timing-red-5 {
+  background-color: #e0107f;
+  opacity: 0.5;
+  height: 35px;
+  width: 3px;
+  animation: clock-spin 5s linear infinite;
+}
+
+/* ===== CLOCK 6===== */
+.clock-timing-black-6,
+.clock-timing-red-6 {
+  top: 85.3%;
+  left: 93.3%;
+}
+
+.clock-timing-black-6 {
+  background-color: #182a8f;
+  opacity: 0.5;
+  height: 55px;
+  width: 3px;
+  animation: clock-spin 4s linear infinite;
+}
+
+.clock-timing-red-6 {
+  background-color: #7bbfff;
+  opacity: 0.5;
+  height: 32px;
+  width: 3px;
+  animation: clock-spin 9s linear infinite;
+}
+
+/* ===== CLOCK 7===== */
+.clock-timing-black-7,
+.clock-timing-red-7 {
+  top: 68%;
+  left: 89.5%;
+}
+
+.clock-timing-black-7 {
+  background-color: #a4e017;
+  opacity: 0.5;
+  height: 35px;
+  width: 3px;
+  animation: clock-spin 2s linear infinite;
+}
+
+.clock-timing-red-7 {
+  background-color: #e77bff;
+  opacity: 0.5;
+  height: 25px;
+  width: 3px;
+  animation: clock-spin 5s linear infinite;
+}
+
+/* ===== CLOCK 8 ===== */
+.clock-timing-black-8,
+.clock-timing-red-8 {
+  top: 47%;
+  left: 95%;
+}
+
+.clock-timing-black-8 {
+  background-color: #4affab;
+  opacity: 0.5;
+  height: 50px;
+  width: 3px;
+  animation: clock-spin 2s linear infinite;
+}
+
+.clock-timing-red-8 {
+  background-color: #df0909;
+  opacity: 0.5;
+  height: 45px;
+  width: 3px;
+  animation: clock-spin 4s linear infinite;
+}
+
+/* ===== CLOCK 9 ===== */
+.clock-timing-black-9,
+.clock-timing-red-9 {
+  top: 28%;
+  left: 91.8%;
+}
+
+.clock-timing-black-9 {
+  background-color: #7bff7f;
+  opacity: 0.5;
+  height: 58px;
+  width: 3px;
+  animation: clock-spin 3s linear infinite;
+}
+
+.clock-timing-red-9 {
+  background-color: #ffdd00;
+  opacity: 0.5;
+  height: 38px;
+  width: 3px;
+  animation: clock-spin 8s linear infinite;
+}
+
+/* ====== SCENE 3 ====== */
+.scene-3 {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  background-color: #062D78;
+}
+
+.scene_3_background {
+  position: absolute;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  object-fit: contain;
+  object-position: center;
+}
+
+.mushroom {
+  position: absolute;
+  left: 4%;
+  bottom: 95%;
+  transform: translateX(-50%);
+}
+
+
+.poem-3 {
+  position: absolute;
+  top: 72%;
+  left: 34.2%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  text-align: center;
+  color: #ffffff;
+  font-family: 'Elms Sans', sans-serif;
+  font-size: 35px;
+  line-height: 1.3;
+}
+
+.mushroom img {
+  width: 900px;
+  height: auto;
+  position: absolute;
+  transition: opacity 0.3s ease;
+}
+
+.mushroom-black {
+  opacity: 0;
+}
+
+.mushroom:hover .mushroom-black {
+  opacity: 1;
+}
+
+.mushroom:hover .mushroom-color {
+  opacity: 0;
+}
+
+/* HOT AIR BALLOON */
+.hot_air_balloon_1 {
+  position: absolute;
+  width: 140px;
+  height: auto;
+  top: 10%;
+  right: 23%;
+  animation: float 4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.hot_air_balloon_2 {
+  position: absolute;
+  width: 120px;
+  height: auto;
+  top: 30%;
+  right: 10%;
+  animation: float2 4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes float {
+  0%   { transform: translateY(0); }
+  50%  { transform: translateY(-20px); }
+  100% { transform: translateY(0); }
+}
+
+@keyframes float2 {
+  0%   { transform: translateY(0px); }
+  50%  { transform: translateY(-15px); }
+  100% { transform: translateY(0px); }
+}
+
+/* ====== SCENE 4 ====== */
+.scene-4 {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  margin: 0 auto;
+  background: #062D78;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.scene-4.after-rain {
+  background: #E93E1D;
+}
+
+.scene-4-poem {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'Elms Sans', sans-serif;
+  z-index: 4;
+  max-width: 720px;
+  text-align: center;
+  color: #fff;
+  font-size: clamp(20px, 3.2vw, 40px);
+  line-height: 1.2;
+  opacity: 0;
+  transition: opacity 8s ease;
+}
+
+.scene-4.show-poem .scene-4-poem {
+  opacity: 1;
+}
+
+#rain {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.raindrop {
+  position: absolute;
+  top: -15vh;
+  width: clamp(8px, 1.2vw, 28px);
+  height: clamp(8px, 1.2vw, 28px);
+  background: #fff;
+  border-radius: 80% 0 55% 50% / 55% 0 80% 50%;
+  opacity: .85;
+  animation: rain-fall linear infinite;
+}
+
+@keyframes rain-fall {
+  0% {
+    transform: translateY(-20vh);
+    opacity: var(--start-opacity, .9);
+  }
+  100% {
+    transform: translateY(120vh);
+    opacity: .05;
+  }
+}
+
+.Flowers {
+  position: relative;
+  width: 100%;
+  height: 159%;
+  left: -6%;
+  z-index: 4;
+  transition: opacity .5s;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.Flowers img {
+  position: absolute;
+  max-width: clamp(60px, 10vw, 180px);
+  height: auto;
+  user-select: none;
+  touch-action: none;
+  cursor: grab;
+}
+
+.scene-4.after-rain .Flowers {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.flower_1 {
+  top: 20%;
+  left: 50%;
+}
+
+.flower_2 {
+  top: 26%;
+  left: 72%;
+}
+
+.flower_3 {
+  top: 26%;
+  left: 28%;
+}
+
+.flower_4 {
+  top: 45%;
+  left: 20%;
+}
+
+.flower_5 {
+  top: 42%;
+  left: 80%;
+}
+
+.flower_6 {
+  top: 65%;
+  left: 28%;
+}
+
+.flower_7 {
+  top: 72%;
+  left: 48%;
+}
+
+.flower_8 {
+  top: 67%;
+  left: 68%;
+}
+
+.flower_9 {
+  top: 60%;
+  left: 82%;
+}
+
+/* ⭐ DẢI GRADIENT CHUYỂN TIẾP SCENE 4 → SCENE 5 */
+.transition-gradient {
+  width: 100%;
+  height: 220px;
+  background: linear-gradient(
+    to bottom,
+    rgba(233,62,29,1) 0%,
+    rgba(244,142,49,1) 40%,
+    rgba(255,230,150,1) 75%,
+    rgba(255,255,255,1) 100%
+  );
+}
+
+/* ====== SCENE 5 ====== */
+.scene-5 {
+  padding: 40px 0;
+}
+
+.butterflies {
+  position: relative;
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  height: 320px;
+}
+
+.butterflies img {
+  position: absolute;
+  will-change: transform;
+}
+
+.butterfly_1 { left: 5%;  top: 10%; animation: floaty 6s ease-in-out infinite; }
+.butterfly_2 { left: 28%; top: 20%; animation: floaty 5.2s ease-in-out .4s infinite; }
+.butterfly_3 { left: 50%; top: 5%;  animation: floaty 6.5s ease-in-out .2s infinite; }
+.butterfly_4 { left: 75%; top: 25%; animation: floaty 5.8s ease-in-out .7s infinite; }
+
+@keyframes floaty {
+  0%   { transform: translateY(0); }
+  50%  { transform: translateY(-12px); }
+  100% { transform: translateY(0); }
+}
+/*=============
+  9. SCENE 5 - INTERACTIVE DRAGGABLE GALLERY
+===============*/
+.gallery-container {
+  width: 100vw;
+  position: relative;
+  background: #ffffff;
+  padding: 0;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(2, auto);
+  gap: 0;
+}
+
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0;
+}
+
+.gallery-image {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ====== SCENE 6 ====== */
+.scene-6 {
+  position: relative;
+  width: 100vw;
+  min-height: 80vh;
+  background: linear-gradient(180deg, #ffffff, #ffd54f);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 120px 0 100px;
+}
+
+.scene-6-poem {
+  width: min(900px, 90vw);
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  font-family: 'Elms Sans', sans-serif;
+  font-size: 35px;
+  line-height: 1.4;
+  color: #fff;
+}
+.poem-line-scene6 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 60px;
+  border-radius: 0;
+  box-sizing: border-box;
+  white-space: nowrap;
+}
+
+.poem-line-scene6.line1 {
+  align-self: flex-start;
+  margin-left: 80px;
+  width: 80%;
+  background: #e3391f;
+}
+.poem-line-scene6.line2 {
+  align-self: flex-end;
+  width: 80%;
+  background: #f48fb1;
+}
+.poem-line-scene6.line3 {
+  align-self: flex-start;
+  width: 85%;
+  background: #81c7ee;
+}
+.poem-line-scene6.line4 {
+  align-self: flex-end;
+  width: 85%;
+  background: #ffd54f;
+}
+.poem-ending {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  font-size: 35px;
+  font-family: 'Elms Sans', sans-serif;
+  cursor: default;
+  margin: 0;
+  padding: 0;
+  height: auto;
+  color: #FFE592;
+}
+.end-default {
+  opacity: 1;
+  transition: opacity 0.4s ease;
+  display: inline-block;
+}
+.end-hover {
+  opacity: 0;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  transition: opacity 0.4s ease;
+}
+.poem-ending:hover .end-default {
+  opacity: 0;
+}
+
+.poem-ending:hover .end-hover {
+  opacity: 1;
+}
+/* ====== RESPONSIVE TWEAKS ====== */
+@media (max-width: 900px) {
+  .intro { height: 60vh; }
+  .scene-4 { padding: 24px 0; min-height: 50vh; }
+  .scene-2-text { font-size: clamp(16px, 2.5vw, 28px); }
+}
